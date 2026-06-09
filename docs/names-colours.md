@@ -12,6 +12,33 @@ In live tests the manager returned handle `0x000e`, but clients should discover 
 
 The manager parameter for input channel name batch requests is `0x0020`.
 
+The extracted Java class `cNameColourManagerMess` exposes:
+
+```text
+M_NAME_COLOUR_MGR_CHANNEL_NAME_BASE
+```
+
+The extracted native simulator shows equivalent name/colour manager root objects
+for the other channel families:
+
+```text
+Mono Group Channel Name Colour Manager
+Stereo Group Channel Name Colour Manager
+Mono Aux Channel Name Colour Manager
+Stereo Aux Channel Name Colour Manager
+Mono FX Send Channel Name Colour Manager
+Stereo FX Send Channel Name Colour Manager
+Main Channel Name Colour Manager
+Mono Matrix Channel Name Colour Manager
+Stereo Matrix Channel Name Colour Manager
+FX Return Channel Name Colour Manager
+DCA Channel Name Colour Manager
+Monitor Channel Name Colour Manager
+```
+
+These should use the same request pattern as inputs until proven otherwise, but
+the object handles and per-channel object ids must be discovered per session.
+
 ## Batch Name Request
 
 Example request for channel 2, zero-based index `1`:
@@ -87,4 +114,3 @@ Observed indexes from live test labels:
 ```
 
 The exact RGB values are a UI decision in the Companion implementation.
-

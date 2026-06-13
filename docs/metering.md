@@ -170,9 +170,39 @@ Observed ranges from live tests:
 
 - Gate gain reduction: approximately `0 dB` to `60 dB`
 - Compressor gain reduction: approximately `0 dB` to `30 dB`
-- Limiter gain reduction: approximately `0 dB` to `24 dB`
+- Limiter gain reduction: approximately `0 dB` to `30 dB` on the Editor meter scale
 
-Gate zero-GR baseline in the Companion implementation is currently treated as raw `43985`.
+Channel 1 live tests against iLive Editor showed the GR raw values share a
+simple scale:
+
+```text
+gain reduction dB ~= (65535 - raw) / 256
+raw 13 or 14 = 0 dB reduction
+```
+
+Observed Channel 1 calibration points:
+
+```text
+Gate GR:
+0 dB  raw 14
+10 dB raw 62962
+20 dB raw 60439
+30 dB raw 57879
+60 dB raw 50122
+
+Compressor GR:
+0 dB  raw 13
+10 dB raw 62899
+20 dB raw 60478
+30 dB raw 57905
+46 dB raw 53839
+
+Limiter GR:
+0 dB  raw 13
+10 dB raw 62928
+20 dB raw 60406
+24 dB raw 59328
+```
 
 The extracted simulator also names separate surface meter objects:
 

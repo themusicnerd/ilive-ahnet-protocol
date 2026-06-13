@@ -18,6 +18,30 @@ Recommended sequence for a single input channel:
 
 Use markers in the probe output when possible.
 
+For Channel 1 gain-reduction calibration, watch only the GR candidates:
+
+```sh
+node ilive-analysis/ahnet-probe.js \
+  --host 192.168.15.32 \
+  --force-meter-handle \
+  --handle 0x002e \
+  --param 0x001d \
+  --subscribe-delay 5000 \
+  --meters-only \
+  --banks 5 \
+  --mark-stdin \
+  --watch 4:0,4:64,5:0 \
+  --watch-interval 1000
+```
+
+The watched values are:
+
+```text
+4:0   Input 1 gate gain reduction
+4:64  Input 1 compressor gain reduction
+5:0   Input 1 limiter gain reduction
+```
+
 ## Output Meter Tests
 
 Route the built-in signal generator to one output at a time:
